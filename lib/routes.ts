@@ -27,7 +27,7 @@ export const companyKeys: CompanyKey[] = ["motors", "trading", "bis", "rent"];
 export const articleKeys: ArticleKey[] = ["distribution", "oilLabel", "itQuotation"];
 
 export const href = (lang: Lang, page: PageKey) =>
-  (lang === "ar" ? "/ar" : "") + paths[page] || "/";
+  `${lang === "ar" ? "/ar" : ""}${paths[page]}/`;
 
 export const contactHref = (lang: Lang, company: CompanyKey | "group") =>
   `${href(lang, "contact")}?company=${company}`;

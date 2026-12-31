@@ -2,7 +2,7 @@
 
 import { useSearchParams } from "next/navigation";
 import { startTransition, useActionState, useEffect, useRef } from "react";
-import { sendEnquiry, type EnquiryState } from "@/app/actions";
+import { sendEnquiry, type EnquiryState } from "@/lib/enquiry";
 import type { Content } from "@/content/en";
 import type { Lang } from "@/lib/routes";
 

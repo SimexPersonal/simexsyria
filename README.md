@@ -4,20 +4,33 @@ Corporate website in English (`/`) and Arabic (`/ar`), built with Next.js, Tailw
 
 ```bash
 npm install
-npm run dev      # http://localhost:3000
-npm run build && npm run start
+npm run dev            # preview at http://localhost:3000
+npm run package        # builds ../deploy/simex-public_html.zip, hidden from search engines
+npm run package:live   # the same, visible to search engines
 ```
 
-## Before going live
+## Putting it online
 
-Set these environment variables on the host, then rebuild:
+The site is plain files plus one PHP file for the form. Extract the zip into `/home/simex.com.sy/public_html`. Do not clone this repository there: it holds source code, not the finished site.
 
-| Variable | Purpose | If it is missing |
-|---|---|---|
-| `NEXT_PUBLIC_SITE_URL` | Final address, e.g. `https://example.com`. Used in canonical links, hreflang, the sitemap and social previews. | Search engines are told not to index the site. |
-| `CONTACT_WEBHOOK_URL` | Address that receives each enquiry as JSON (Zapier, Make or your own service). Keep it secret. | Visitors see that the message was not sent, with direct contacts. |
+Or build on the server from a clone kept beside `public_html` (needs Node.js 20.9 or newer and rsync):
 
-The enquiry form has a hidden anti-spam field but no rate limit. Add one at the host or webhook.
+```bash
+cd /home/simex.com.sy/simexsyria
+git pull && bash scripts/deploy.sh   # add "live" to allow search engines
+```
+
+The script saves the previous version in `/home/simex.com.sy/site-backups` and removes anything else in `public_html` except `.well-known`.
+
+## Contact form
+
+`public/contact.php` checks each enquiry and passes it on as JSON to a webhook (Zapier, Make or your own service). Create `/home/simex.com.sy/simex-contact.php`, one level **above** `public_html`, so visitors cannot reach it:
+
+```php
+<?php return ['webhook' => 'https://...'];
+```
+
+Until that file exists, visitors are told the message was not sent and are shown direct contacts. The form has a hidden anti-spam field but no rate limit. It does not work in `npm run dev`, which cannot run PHP.
 
 ## Where things are
 

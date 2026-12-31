@@ -18,10 +18,13 @@ type Props = {
   partnerHref: string;
 };
 
+/** Current path, always ending in a slash like every link on the site. */
+const usePath = () => usePathname().replace(/\/?$/, "/");
+
 function LanguageLink({ ui, className }: { ui: Content["ui"]; className?: string }) {
-  const pathname = usePathname();
-  const arabic = pathname === "/ar" || pathname.startsWith("/ar/");
-  const target = arabic ? pathname.slice(3) || "/" : pathname === "/" ? "/ar" : `/ar${pathname}`;
+  const pathname = usePath();
+  const arabic = pathname.startsWith("/ar/");
+  const target = arabic ? pathname.slice(3) : `/ar${pathname}`;
   const lang = arabic ? "en" : "ar";
   return (
     // A plain link: each language has its own document, so this is a full page load.
@@ -32,11 +35,11 @@ function LanguageLink({ ui, className }: { ui: Content["ui"]; className?: string
 }
 
 export function Header({ ui, home, links, companies, companiesHref, partnerHref }: Props) {
-  const pathname = usePathname();
+  const pathname = usePath();
   const [open, setOpen] = useState(false);
   const [sheet, setSheet] = useState(false);
   const menu = useRef<HTMLLIElement>(null);
-  const current = (href: string) => (pathname === href ? "page" : pathname.startsWith(`${href}/`) ? "true" : undefined);
+  const current = (href: string) => (pathname === href ? "page" : pathname.startsWith(href) ? "true" : undefined);
 
   useEffect(() => {
     if (!open) return;
@@ -105,7 +108,7 @@ export function Header({ ui, home, links, companies, companiesHref, partnerHref 
             <SheetTrigger className="grid size-11 place-items-center border border-border xl:hidden" aria-label={ui.menu}>
               <Menu aria-hidden className="size-6" />
             </SheetTrigger>
-            <SheetContent side={home === "/ar" ? "left" : "right"} showCloseButton={false} className="w-full! overflow-y-auto sm:max-w-md!">
+            <SheetContent side={home === "/ar/" ? "left" : "right"} showCloseButton={false} className="w-full! overflow-y-auto sm:max-w-md!">
               <div className="flex h-20 shrink-0 items-center justify-between px-5">
                 <SheetTitle className="text-lg">{ui.menu}</SheetTitle>
                 <SheetClose className="grid size-11 place-items-center border border-border" aria-label={ui.close}>

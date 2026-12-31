@@ -1,16 +1,9 @@
-import { cacheLife } from "next/cache";
 import Image from "next/image";
 import Link from "next/link";
 import { getContent } from "@/content";
 import { companyKeys, groupLegalName, href, qatarSite, type Lang } from "@/lib/routes";
 
-async function year() {
-  "use cache";
-  cacheLife("days");
-  return new Date().getFullYear();
-}
-
-export async function Footer({ lang }: { lang: Lang }) {
+export function Footer({ lang }: { lang: Lang }) {
   const t = getContent(lang);
   const link = "inline-block py-1.5 hover:underline hover:decoration-gold hover:decoration-2 hover:underline-offset-6";
   return (
@@ -41,7 +34,7 @@ export async function Footer({ lang }: { lang: Lang }) {
       </div>
       <div className="border-t border-white/20">
         <div className="wrap flex flex-col gap-3 py-6 text-sm text-white/75 lg:flex-row lg:justify-between lg:gap-12">
-          <p className="shrink-0">© {await year()} {t.ui.brand}. {t.footer.rights}</p>
+          <p className="shrink-0">© {new Date().getFullYear()} {t.ui.brand}. {t.footer.rights}</p>
           <p>
             {t.footer.credit}{" "}
             <a className="underline" href="https://creativecommons.org/licenses/by/4.0/"><bdi>{t.footer.creditLicence}</bdi></a>

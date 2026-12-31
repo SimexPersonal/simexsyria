@@ -1,7 +1,9 @@
 import type { MetadataRoute } from "next";
-import { absolute, siteUrl } from "@/lib/seo";
+import { absolute, live } from "@/lib/seo";
+
+export const dynamic = "force-static";
 
 export default function robots(): MetadataRoute.Robots {
-  if (!siteUrl) return { rules: { userAgent: "*", disallow: "/" } };
+  if (!live) return { rules: { userAgent: "*", disallow: "/" } };
   return { rules: { userAgent: "*", allow: "/" }, sitemap: absolute("/sitemap.xml") };
 }
